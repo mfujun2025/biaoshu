@@ -1093,9 +1093,9 @@
             <button type="button" class="qr-close" aria-label="关闭" onclick="closeQRDialog()">
                 <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
             </button>
-            <h3 id="qr-dialog-title">联系企业版顾问</h3>
-            <p class="only-hover">扫码添加顾问，为你推荐合适的版本</p>
-            <p class="only-touch">长按识别二维码，添加顾问</p>
+            <h3 id="qr-dialog-title">扫码添加顾问</h3>
+            <p class="only-hover">微信扫码添加顾问，为你推荐合适的版本</p>
+            <p class="only-touch">长按识别二维码，微信添加顾问</p>
             <!-- 二维码使用本地静态图，不请求任何外部埋点接口 -->
             <img alt="联系二维码" data-qrcode class="qr-img" width="200" height="200">
         </div>
@@ -1106,7 +1106,7 @@
         <div class="float-pop" aria-hidden="true">
             <!-- 悬浮预览用静态图，不走埋点接口，避免鼠标划过就计数；src 首次悬浮时才写入 -->
             <img alt="联系二维码" data-qr-static width="112" height="112">
-            <b>扫码联系顾问</b>
+            <b>微信扫码联系顾问</b>
         </div>
         <button type="button" class="float-btn" onclick="openQRDialog(event)">
             <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>咨询
