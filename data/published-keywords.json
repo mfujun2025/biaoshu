@@ -1,0 +1,33 @@
+{
+  "description": "每日文章已用长尾词记录。定时任务每篇选词前读取，写完后把本次词条追加到 used 数组，避免重复。",
+  "used": [
+    {
+      "id": 1,
+      "kw": "AI写标书",
+      "slug": "ai-biaoshu-write-guide",
+      "date": "2026-12-03",
+      "note": "已有文章：AI 标书写作四步法"
+    },
+    {
+      "id": 41,
+      "kw": "AI写标书 暗标能不能用",
+      "slug": "anbiao-guide",
+      "date": "2026-12-03",
+      "note": "已有文章：暗标合规"
+    },
+    {
+      "id": 51,
+      "kw": "标书查重工具",
+      "slug": "biaoshu-chachong",
+      "date": "2026-12-03",
+      "note": "已有文章：标书查重"
+    },
+    {
+      "id": 82,
+      "kw": "AI标书软件多少钱",
+      "slug": "enterprise-plans-guide",
+      "date": "2026-12-03",
+      "note": "已有文章：企业版三档方案价格"
+    }
+  ]
+}
