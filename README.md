@@ -11,7 +11,7 @@
 | `advantages.html` | 核心优势、查重优势、竞品横评、四大壁垒、即将上线能力、FAQ |
 | `enterprise.html` | 企业版六项能力 |
 | `enterprise-intro.html` | 企业版方案与价格（单文件静态页，含 `#enterprise` 锚点；由 `tools/build_clone.py` 的复刻工程生成，勿手工大改） |
-| `images/enterprise-intro/` | 企业版介绍页的 13 张样张；`images/logo-icon.png`、`qrcode.png`、`favicon.ico` 亦为该页资源 |
+| `images/enterprise-intro/` | 企业版介绍页的 13 张样张；`images/logo-icon.png`、`qrcode.png`、`favicon.ico` 与 `fonts/*.woff2` 亦为该页资源 |
 | `about.html` | 公司介绍与本站说明 |
 | `articles/index.html` | 资讯列表（带关键词筛选） |
 | `articles/*.html` | 文章页 |
