@@ -1,0 +1,107 @@
+/* 标书.com — PPT 演示式首页 */
+.deck {
+  position: relative; height: calc(100vh - 68px); min-height: 520px; color: #fff; overflow: hidden;
+  background: radial-gradient(circle at 14% 12%, #173e7c 0%, #0b2247 52%, #061229 100%);
+}
+.deck-sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.deck-stage { position: absolute; inset: 0 0 78px; display: flex; align-items: center; justify-content: center; }
+.deck-slide {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 14px; padding: 18px 18px 0;
+  opacity: 0; visibility: hidden; transform: translateY(10px) scale(.995);
+  transition: opacity .35s ease, transform .35s ease, visibility .35s;
+}
+.deck-slide.is-active { opacity: 1; visibility: visible; transform: none; z-index: 2; }
+.deck-slide img {
+  max-width: min(94vw, 1280px); max-height: 66vh; width: auto; height: auto;
+  border-radius: 10px; box-shadow: 0 24px 70px rgba(0, 0, 0, .5);
+}
+.deck-caption {
+  width: min(94vw, 980px); display: flex; align-items: center; gap: 14px;
+  padding: 10px 16px; border-radius: 12px; background: rgba(8, 24, 48, .78);
+  border: 1px solid rgba(255, 255, 255, .14); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.deck-caption .deck-num { flex: none; font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: #8fb6ff; }
+.deck-caption h2 { color: #fff; font-size: 1.02rem; margin: 0; line-height: 1.4; }
+.deck-caption .deck-short {
+  color: #c5d8f3; font-size: .84rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.deck-controls {
+  position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 10px; z-index: 10;
+}
+.deck-btn {
+  appearance: none; border: 1px solid rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .08);
+  color: #fff; border-radius: 9px; padding: 8px 14px; font: inherit; font-size: .88rem;
+  font-weight: 700; cursor: pointer; white-space: nowrap; flex: none;
+  transition: background .16s ease, border-color .16s ease;
+}
+.deck-btn:hover { background: rgba(255, 255, 255, .18); border-color: rgba(255, 255, 255, .4); }
+.deck-btn:focus-visible { outline: 2px solid #8fb6ff; outline-offset: 2px; }
+.deck-btn.arrow { font-size: 1.1rem; line-height: 1; padding: 7px 13px; }
+.deck-counter { font-size: .88rem; color: #cfe0ff; min-width: 76px; text-align: center; font-variant-numeric: tabular-nums; }
+.deck-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, .14); z-index: 11; }
+.deck-progress span { display: block; height: 100%; width: 2.86%; background: #5c9dff; transition: width .3s ease; }
+.deck-scroll { position: absolute; right: 20px; bottom: 24px; z-index: 10; color: #b9d2f5; font-size: .82rem; }
+.deck-scroll:hover { color: #fff; }
+
+/* 浮层：目录 / 单页文字 */
+.deck-overlay {
+  position: absolute; inset: 0; z-index: 30; display: none; overflow: auto;
+  padding: 42px 20px; background: rgba(4, 14, 30, .96); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.deck-overlay.open { display: block; }
+.overlay-inner { max-width: 1120px; margin: 0 auto; }
+.overlay-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.overlay-head h2 { color: #fff; margin: 0; font-size: 1.4rem; }
+.deck-close { position: static; }
+.overview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 14px; }
+.overview-item {
+  display: block; width: 100%; padding: 8px; text-align: left; cursor: pointer; color: #fff;
+  background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 10px; font: inherit; transition: border-color .16s ease, background .16s ease;
+}
+.overview-item:hover { background: rgba(255, 255, 255, .13); border-color: rgba(255, 255, 255, .35); }
+.overview-item.is-active { border-color: #5c9dff; box-shadow: 0 0 0 2px rgba(92, 157, 255, .35); }
+.overview-item img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; background: #fff; }
+.overview-item b { display: block; margin-top: 8px; font-size: .78rem; font-weight: 600; line-height: 1.45; color: #dce9ff; }
+.text-view { max-width: 820px; margin: 0 auto; color: #dbe6f8; }
+.text-view h3 { color: #fff; font-size: 1.55rem; margin-bottom: 18px; }
+.text-view p { color: #c5d8f3; font-size: 1rem; }
+
+/* 文字版：完整逐页转录，便于检索与无障碍访问 */
+.deck-transcript { padding-top: 64px; }
+.transcript-lead { max-width: 760px; margin-bottom: 28px; }
+.transcript-item { border: 1px solid var(--line); border-radius: 10px; margin-bottom: 10px; background: #fff; overflow: hidden; }
+.transcript-item summary {
+  display: flex; align-items: center; gap: 12px; padding: 13px 16px; cursor: pointer;
+  font-weight: 700; color: var(--navy); list-style: none;
+}
+.transcript-item summary::-webkit-details-marker { display: none; }
+.transcript-item summary::after { content: "+"; margin-left: auto; color: var(--blue); font-size: 1.2rem; line-height: 1; }
+.transcript-item[open] summary::after { content: "−"; }
+.transcript-item .t-num { color: var(--blue); font-size: .82rem; letter-spacing: .08em; flex: none; }
+.transcript-item .t-body { padding: 0 16px 16px; color: #394760; font-size: .95rem; }
+.transcript-item .t-body p { margin-bottom: 8px; }
+.transcript-item .t-body p:last-child { margin-bottom: 0; }
+.transcript-item .t-body a { color: var(--blue); }
+
+@media (max-width: 768px) {
+  .deck { height: calc(100svh - 68px); min-height: 480px; }
+  .deck-stage { inset: 0 0 68px; }
+  .deck-slide { padding: 12px 12px 0; gap: 10px; }
+  .deck-slide img { max-width: 96vw; max-height: 54vh; width: auto; height: auto; }
+  .deck-caption { width: 94vw; flex-direction: column; align-items: flex-start; gap: 5px; padding: 9px 13px; }
+  .deck-caption h2 { font-size: .94rem; }
+  .deck-caption .deck-short { display: none; }
+  .deck-controls { bottom: 14px; gap: 6px; }
+  .deck-btn { padding: 8px 10px; font-size: .8rem; }
+  .deck-btn.arrow { padding: 6px 11px; }
+  .deck-counter { min-width: 64px; font-size: .8rem; }
+  .deck-scroll { display: none; }
+  .deck-overlay { padding: 28px 14px; }
+  .overview-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+}

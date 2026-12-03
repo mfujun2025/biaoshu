@@ -6,16 +6,22 @@
 
 | 文件 | 说明 |
 | --- | --- |
-| `index.html` | 首页：品牌主张、核心服务、四步链路、优势、数据、企业版、最新资讯 |
+| `index.html` | 首页：PPT 演示式首屏（35 页可翻页）+ 逐页文字版 + 原图文介绍（由 `tools/build_deck.py` 生成，勿直接编辑） |
 | `services.html` | 产品服务：标讯智能体、系统架构、AI 写作、查重、商务标与资信库 |
 | `advantages.html` | 核心优势、查重优势、竞品横评、四大壁垒、即将上线能力、FAQ |
 | `enterprise.html` | 企业版六项能力 |
 | `about.html` | 公司介绍与本站说明 |
 | `articles/index.html` | 资讯列表（带关键词筛选） |
 | `articles/*.html` | 文章页 |
-| `assets/css/style.css` | 全站样式（唯一样式文件） |
+| `assets/css/style.css` | 全站基础样式 |
+| `assets/css/deck.css` | 首页 PPT 演示区样式（含移动端适配） |
 | `assets/js/main.js` | 移动端菜单、导航高亮、资讯筛选、页脚年份 |
+| `assets/js/deck.js` | 首页翻页、键盘/触摸导航、目录与文字版浮层 |
 | `data/articles.json` | 文章元数据索引（便于外部系统读取） |
+| `data/slides.json` | 35 页 PPT 的标题与逐页文字，驱动演示区与文字版 |
+| `assets/slides/*.webp` | 35 页 PPT 渲染图（1600×900）及 `thumbs/` 缩略图 |
+| `tools/index.base.html` | 首页底稿：演示区之外的图文内容，修改首页正文请改这里 |
+| `tools/build_deck.py` | 从底稿 + slides.json 重建 `index.html` |
 | `sitemap.xml` / `robots.txt` | 搜索引擎收录配置 |
 | `CNAME` | GitHub Pages 自定义域名：`xn--1jqr83d.com` |
 
@@ -30,6 +36,18 @@
 7. 在 `sitemap.xml` 增加一个 `<url>` 条目。
 
 > 提示：文章卡片是静态 HTML，不是 JS 渲染——这样对搜索引擎更友好。筛选功能只作用于列表页。
+
+## 如何更新首页 PPT 演示
+
+首页的演示区、目录浮层与逐页文字版都由脚本生成，**不要直接编辑 `index.html`**。
+
+1. 用 `slidep inspect` 重新提取新版 PPT 文字，用 `slidep screenshot` 逐页导出 PNG。
+2. 将 PNG 转为 WebP（1600×900，质量 82），放到 `assets/slides/`；缩略图放到 `assets/slides/thumbs/`，命名保持 `slide-01.webp` … `slide-35.webp`。
+3. 更新 `data/slides.json` 中每页的 `title`、`image`、`thumb` 与 `texts`。
+4. 运行 `python tools/build_deck.py` 重新生成 `index.html`。
+5. 如果要改演示区下方的图文介绍或「最新文章」卡片，先改 `tools/index.base.html` 再重新生成。
+
+演示区支持：左右方向键 / 空格翻页、Home/End 跳首尾、触摸滑动、目录缩略图跳转、单页文字版浮层；页面下方另有可展开的完整逐页文字版，便于搜索引擎抓取与无障碍阅读。
 
 ## 如何修改导航或页脚
 
