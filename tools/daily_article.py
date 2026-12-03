@@ -22,8 +22,19 @@ SITEMAP = REPO / "sitemap.xml"
 DOMAIN = "https://xn--1jqr83d.com"
 
 
+def read_text_lf(path):
+    """读取文本，统一为 LF；避免 Windows 下 write_text 把 LF 整篇改成 CRLF。"""
+    return path.read_text(encoding="utf-8").replace("\r\n", "\n")
+
+
+def write_text_lf(path, text):
+    """以 LF 换行写回，保证每天同步时 diff 只显示真正改动的行。"""
+    with path.open("w", encoding="utf-8", newline="") as f:
+        f.write(text.replace("\r\n", "\n"))
+
+
 def load_json(path):
-    return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads(read_text_lf(path))
 
 
 def cmd_next():
@@ -70,7 +81,7 @@ def cmd_commit(slug, title, kw_id):
     desc = f"围绕“{kw['kw']}”的实用解读，讲清概念、常见误区与可操作方法，帮助读者快速判断和落地。"
 
     # 1) articles/index.html：在 .article-grid 顶部插入卡片
-    idx = ARTICLES_INDEX.read_text(encoding="utf-8")
+    idx = read_text_lf(ARTICLES_INDEX)
     m = re.search(r'(<div class="article-grid">\s*)', idx)
     if not m:
         raise SystemExit("articles/index.html 未找到 article-grid")
@@ -91,7 +102,7 @@ def cmd_commit(slug, title, kw_id):
         "共 {n} 篇文章 · 按发布时间排序".format(n=len(list((REPO / 'articles').glob('*.html'))) - 1),
         idx, count=1,
     )
-    ARTICLES_INDEX.write_text(idx, encoding="utf-8")
+    write_text_lf(ARTICLES_INDEX, idx)
 
     # 2) data/articles.json：数组开头追加
     arts = load_json(ARTICLES_JSON)
@@ -104,21 +115,21 @@ def cmd_commit(slug, title, kw_id):
         "keyword": kw["kw"],
         "category": kw["cat"],
     })
-    ARTICLES_JSON.write_text(json.dumps(arts, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_text_lf(ARTICLES_JSON, json.dumps(arts, ensure_ascii=False, indent=2) + "\n")
 
     # 3) sitemap.xml：在 articles/ 条目后插入
-    sm = SITEMAP.read_text(encoding="utf-8")
+    sm = read_text_lf(SITEMAP)
     anchor = f'  <url><loc>{DOMAIN}/articles/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>\n'
     if anchor in sm and f"/articles/{slug}.html" not in sm:
         entry = f'  <url><loc>{url}</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>\n'
         sm = sm.replace(anchor, anchor + entry, 1)
-        SITEMAP.write_text(sm, encoding="utf-8")
+        write_text_lf(SITEMAP, sm)
 
     # 4) 去重记录
     pub.setdefault("used", []).append({
         "id": kw["id"], "kw": kw["kw"], "slug": slug, "date": today,
     })
-    PUBLISHED.write_text(json.dumps(pub, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_text_lf(PUBLISHED, json.dumps(pub, ensure_ascii=False, indent=2) + "\n")
 
     print(json.dumps({
         "slug": slug, "title": title, "url": url, "keyword": kw["kw"],
