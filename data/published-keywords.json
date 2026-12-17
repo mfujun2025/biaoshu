@@ -118,6 +118,12 @@
       "kw": "建筑工程AI标书",
       "slug": "jian-zhu-ai-biaoshu",
       "date": "2026-12-17"
+    },
+    {
+      "id": 89,
+      "kw": "市政工程标书AI",
+      "slug": "shi-zheng-ai-biaoshu",
+      "date": "2026-12-18"
     }
   ]
 }
